@@ -42,6 +42,7 @@ class dinomitedays_information_block
             $msg .= $tab->columns("Last Seen", "mapDate", 60);
             $msg .= $tab->columns("City State", "cityState", 60);
             $msg .= $tab->columns("Theme", "Theme", 60);
+            $msg .= $tab->columns("Notes", "Notes", 600);
             $msg .= $tab->columnRead("filename", "fileName", 200, 1, "please ignore");
             $msg .= $tab->columnRead("key", "keyId", 200, 1, "please ignore");
 

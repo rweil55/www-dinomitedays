@@ -111,7 +111,10 @@ class dinomitedays_Page_Content
                 $iiRight = strpos($content, "<", $iiRight + 1); // move to the start of the next tag after <p class='about'>about..., this is the end of the heading tag
                 $iiNewEnd = $iiRight;
                 if ($iiRight === false) {
-                    throw new Exception("$msg $errorBeg E#1493  Expected to find closing tag '&gt;' for heading '$aboutHeading' but not found $errorEnd . $eol");
+                    $msg .= "starting at $iiRight did not find corresponding closing tag to the open tag at $iiLeft $eol";
+                    $msg .= htmlspecialchars(substr($content, $iiLeft, 100)) . $eol;
+                    $msg .= " data has not been saved, go back and do a refresh and then fix the issue" . $eol;
+                    return $msg;
                 }
                 $msg .= self::findEndTagGivenStartTag($content, $iiRight);
                 $content = substr($content, 0, $iiNewEnd) . "<br><span class=\'dino-page-content\'>" . substr($content, $iiRight);

@@ -200,6 +200,7 @@ class dinomitedays_misc_pages
         try {
             ini_set("display_errors", 1);
             error_reporting(E_ALL);
+            $msg .= "<!-- gridDisplay SQL: $sql, displayKey: $displayKey --> $eol";
             $target = rrwParam::string("target");
             if (!empty($target))
                 $targetTab = " target=\"$target\" ";

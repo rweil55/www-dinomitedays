@@ -71,8 +71,24 @@ class dinomitedays_tracker
         $dinoName = $record['dinoName'];
         $dinoFile = $record['fileName'];
         if (! empty($notes)) {
+            $color = rrwFormat::colorSwap("white");
             $msg = "Comments for <a href='https://dinomitedays.org/designs/$dinoFile.htm'>$dinoName</a> $eol";
-            $msg .= $notes . $eol;
+            $notes = str_replace("&lt;br /&gt;", "<br />", $notes);
+            $notes = str_replace("<span style='color:#000000'>", "\n", $notes);
+            $notes = "<span style='background-color:$color'>" . $notes . "</span>";
+            $iiBreak = 0;
+            $cnt = 0;
+            while (($iiBreak = strpos($notes, "\n20", $iiBreak)) !== false) {
+                $cnt++;
+                if (50 < $cnt) {
+                    break;
+                }
+                $color = rrwFormat::colorSwap($color);
+                $notes = substr($notes, 0, $iiBreak) .
+                    "</span><span style='background-color:$color'>" . substr($notes, $iiBreak + 1);
+                $iiBreak += 1; // move past the current break to find the next one
+            } // end while loop for inserting breaks
+            $msg .= "$notes</span> $eol ";
         }
         return $msg;
     }
